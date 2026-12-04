@@ -1,0 +1,115 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.acttrader",
+    "module": "acttrader-charts-android",
+    "version": "1.4.0-beta.14",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.6"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.23"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "acttrader-charts-android-1.4.0-beta.14.aar",
+          "url": "acttrader-charts-android-1.4.0-beta.14.aar",
+          "size": 732739,
+          "sha512": "aa798629e52513995063baa8baaa2c50c5520efbea15b3dfa7b1e619464a76d034f5ce60e5c6205105e5be604011c9849a730e6a59c9263982d42c6df5c78ee4",
+          "sha256": "19ef248d4cabde217ee618398e2a68e57d773bd792f031eda7e9a27680a295c2",
+          "sha1": "ccf8b82c625deceb8a9a91c2e91bb599e0ad385b",
+          "md5": "4685431283d4cf27e664d4258a809b41"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.compose",
+          "module": "compose-bom",
+          "version": {
+            "requires": "2024.06.00"
+          },
+          "attributes": {
+            "org.gradle.category": "platform"
+          },
+          "endorseStrictVersions": true
+        },
+        {
+          "group": "androidx.compose.ui",
+          "module": "ui"
+        },
+        {
+          "group": "androidx.compose.runtime",
+          "module": "runtime"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.23"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "acttrader-charts-android-1.4.0-beta.14.aar",
+          "url": "acttrader-charts-android-1.4.0-beta.14.aar",
+          "size": 732739,
+          "sha512": "aa798629e52513995063baa8baaa2c50c5520efbea15b3dfa7b1e619464a76d034f5ce60e5c6205105e5be604011c9849a730e6a59c9263982d42c6df5c78ee4",
+          "sha256": "19ef248d4cabde217ee618398e2a68e57d773bd792f031eda7e9a27680a295c2",
+          "sha1": "ccf8b82c625deceb8a9a91c2e91bb599e0ad385b",
+          "md5": "4685431283d4cf27e664d4258a809b41"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "acttrader-charts-android-1.4.0-beta.14-sources.jar",
+          "url": "acttrader-charts-android-1.4.0-beta.14-sources.jar",
+          "size": 52343,
+          "sha512": "bed4114935ecf3d5722dc6175bcfd3d04d831a74bd9e383bc8e829ff12e00023ee8ea1da798d0cb882c909c5bf0d5b7abc4fc5dea037c60586f21e0da1891381",
+          "sha256": "9bb696b53fa5d88dc8813e912241194f3447d59189375f2fbbf811d1eb77c9a9",
+          "sha1": "b2922752cb4bc0e66876dc5781e3f4b95c736c21",
+          "md5": "6dbc772f4797bd07f58744d9d1853deb"
+        }
+      ]
+    }
+  ]
+}
