@@ -748,14 +748,19 @@ chartView.init(enableIconTools = true)
 
 Opening the group gives a picker panel — category tabs across the top, a
 scrolling grid, and **Emojis / Stickers / Icons** along the bottom. Stickers are
-the same characters placed larger; Icons are monochrome and take the drawing's
-colour, which an emoji cannot since it is a colour bitmap in the system font.
+the same images placed larger; Icons are monochrome and take the drawing's
+colour. Emojis and stickers (1,875 emojis in 9 categories, from the library's
+`emojis.json`) are drawn from each emoji's **SVG image** (Twemoji), so they
+look the same on Android and iOS; the system emoji shows only while an image
+loads or if the CDN is blocked.
 
 **Your own picker (native UI).** The panel above is the chart's built-in
 toolbar. When your app draws its own drawing sheet, build the picker from the
 catalog: the `icon` tool in `drawingGroups` carries `glyphTabs` — one per
 `kind` (`emoji`, `sticker`, `icon`) with its `label` and `groups`
-(`id`, `name`, `tabIcon`, `glyphs`). On a tap:
+(`id`, `name`, `tabIcon`, `glyphs`, `svgs`). `svgs[i]` is the SVG image link
+for `glyphs[i]` — show it in your sheet so it matches the chart — or `null` for
+an Icons-tab glyph, which is drawn as text. On a tap:
 
 ```kotlin
 chartView.setIconGlyph("😍", kind = "sticker")   // "emoji" (default) | "sticker" | "icon"
@@ -763,6 +768,13 @@ chartView.setDrawingTool("icon")
 ```
 
 Without this the app had no emoji list to show, and every icon placed was ⭐.
+
+**Saved drawings carry the image link.** Since 1.4.0-beta.14 every emoji
+drawing has an optional `svg` field next to `text` in the drawings JSON
+(drawing-change events, `getDrawings`, saved state), for example
+`{"type":"icon","text":"🤣","svg":"https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f923.svg"}`.
+Save and restore it unchanged: the chart draws from it on restore. Drawings
+saved without it still load and get the link filled in on their next change.
 
 A placed icon is **resizable by dragging any of its four corner handles**, and
 its size is also in the style popover. The size is in pixels, so it does not
